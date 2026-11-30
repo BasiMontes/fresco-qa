@@ -16,6 +16,8 @@ Defects found while testing the Fresco allergy-safe weekly menu. Sources are the
 
 **Retest of the BUG-15 fix on 2026-11-30.** The product corrected the listed descriptions and eight names (FRESCO-1326, commit `402eaf89`). Read-only queries on the hosted database passed the four checks agreed for that fix: the query of the Jira issue returns only the curry recipe, no active name or description holds a listed word without its accent or "seitan", the 43 descriptions and 8 names hold the approved texts, and the allergens and diet labels of those recipes match the seed from before the fix. BUG-15 stays open: 5 other active recipes announce spices or herbs that appear in neither their ingredients, quantities nor steps. The query of the issue did not search for those phrases. The same sweep produced BUG-16 (QAFRESCO-39). No screen of the hosted app was observed.
 
+**Retest of the second BUG-15 fix on 2026-11-30.** The product corrected the five remaining descriptions (FRESCO-1326, commit `03fc5ef0`, migration `20261130140000`). Read-only queries on the staging database passed every database criterion agreed for both fixes. The owner then showed two corrected recipe pages in the staging app, and BUG-15 (QAFRESCO-38) was closed. Two other defects seen on those screens, BUG-17 and BUG-18, were filed in the product project (FRESCO-1328 and FRESCO-1329) at the owner's request.
+
 Severity scale: Major (wrong behaviour on health or money data), Minor (wrong but low impact), Question (behaviour that may be intended). Priority: P1 fix before release, P2 should fix, P3 nice to fix.
 
 ## BUG-01 Vegan diet silently stores allergens the user did not choose
@@ -341,8 +343,8 @@ Actual: `pescado` stays selected and unlocked, and the profile is saved without 
 | Area | DB, catalogue |
 | Linked case / AC | none in `docs/test-cases.md` |
 | Jira key | QAFRESCO-38 (filed 2026-11-27) |
-| Status | Open. The reported cases are fixed (FRESCO-1323 and FRESCO-1326) and passed on the hosted database on 2026-11-30. Remaining: 3 recipes announce spices and 2 announce herbs they do not list (`d2ce987f`, `e994c27d`, `0aff1ed8`, `d4c3e7c4`, `ead3a62f`) |
-| Evidence | Read-only queries on the hosted database on 2026-11-27, reproduced in the Jira issue. Retest of 2026-11-28 on a local seeded database, comment on the Jira issue; the corrected description was observed on screen, and the remaining cases were counted by query without rechecking their steps. Retest of 2026-11-30, read-only query on the hosted database, comment on the Jira issue; ingredients and steps of the remaining spice cases were reviewed. Retest of the FRESCO-1326 fix on 2026-11-30, read-only queries on the hosted database compared with the seed from before the fix, comment on the Jira issue; no screen observed |
+| Status | **Fixed; retest passed on 2026-11-30** (FRESCO-1323 and FRESCO-1326, two rounds) |
+| Evidence | Read-only queries on the hosted database on 2026-11-27, reproduced in the Jira issue. Retest of 2026-11-28 on a local seeded database, comment on the Jira issue; the corrected description was observed on screen, and the remaining cases were counted by query without rechecking their steps. Retest of 2026-11-30, read-only query on the hosted database, comment on the Jira issue; ingredients and steps of the remaining spice cases were reviewed. Retest of the FRESCO-1326 fix on 2026-11-30, read-only queries on the hosted database compared with the seed from before the fix, comment on the Jira issue; no screen observed. Retest of the second fix on 2026-11-30, read-only queries on the staging database and the owner's screenshots of "Muesli con leche" and "Bowl de yogur y fruta", comment on the Jira issue |
 | Automated coverage | None |
 
 Steps:
@@ -377,6 +379,48 @@ Actual: 10 active recipes say "apta vegana, sin gluten" while their `vegano`, `s
 
 Open point: what the descriptions should say, and whether the recipes should name the curry paste among their ingredients.
 
+## BUG-17 The recipe category sits against the title on the recipe page
+
+| Field | Value |
+|---|---|
+| Severity / Priority | Minor / P3 (Jira priority Low). Visual only |
+| Area | UI |
+| Linked case / AC | none in `docs/test-cases.md` |
+| Jira key | FRESCO-1328 (filed 2026-11-30, product project) |
+| Status | Open |
+| Evidence | The owner's screenshots of the staging app on 2026-11-30. The product code was read: the category line and the title have no spacing between them |
+| Automated coverage | None |
+
+Steps:
+1. Open the recipe page of "Bowl de yogur y fruta" from the library.
+2. Look at the category and the title under the photo.
+
+Expected (proposed by QA): a visible gap separates the category from the title.
+
+Actual: the category touches the top of the title.
+
+## BUG-18 Three recipe categories are shown without their accent
+
+| Field | Value |
+|---|---|
+| Severity / Priority | Minor / P3 (Jira priority Low). Visible text |
+| Area | UI, DB |
+| Linked case / AC | none in `docs/test-cases.md` |
+| Jira key | FRESCO-1329 (filed 2026-11-30, product project) |
+| Status | Open |
+| Evidence | The owner's screenshot of the staging app on 2026-11-30 and a read-only count on the staging database. The product code was read: the stored category value is printed as it is |
+| Automated coverage | None |
+
+Steps:
+1. Open the recipe page of "Bowl de yogur y fruta" from the library.
+2. Read the category above the title.
+
+Expected (proposed by QA): "LÁCTEOS", "REPOSTERÍA" and "SÁNDWICH".
+
+Actual: the stored values `lacteos`, `reposteria` and `sandwich` are shown without accents. Only "LACTEOS" was seen on screen.
+
+Open point: the stored value is also a key in the product code, so the visible label is better changed apart from it.
+
 ## Summary
 
 | ID | Title | Severity | Priority | Area | Case | Jira | Evidence level | Automated |
@@ -395,8 +439,10 @@ Open point: what the descriptions should say, and whether the recipes should nam
 | BUG-12 | The onboarding accepts more than 10 people in total and shows an unrelated error | Minor | P3 | UI, validation | TC-08 | QAFRESCO-34 (closed 2026-11-26) | Reproduced live, two screenshots and the failing request; retest passed | No |
 | BUG-13 | The next week's menu gets no budget warning | Medium | P2 | UI, DB | TC-17 | QAFRESCO-36 (closed 2026-11-27) | One UI run, stored menu read in the DB; retest passed | `UI-TC-17-*` |
 | BUG-14 | Turning a diet off keeps its allergen selected and saved | Minor | P3 | UI, DB | TC-16 | QAFRESCO-37 (closed 2026-11-27) | One UI run, stored profile read in the DB; retest passed on the agreed result | `UI-TC-16-*` |
-| BUG-15 | Recipe descriptions without accents or announcing absent spices | Minor | P3 | DB, catalogue | none | QAFRESCO-38 (open) | Read-only queries on the hosted database; partial local retest; hosted fix retest on 2026-11-30 passed on the reported cases, 5 more found | No |
+| BUG-15 | Recipe descriptions without accents or announcing absent spices | Minor | P3 | DB, catalogue | none | QAFRESCO-38 (closed 2026-11-30) | Read-only queries on the hosted database; two fix rounds retested, the second passed; two recipe pages seen in the owner's screenshots | No |
 | BUG-16 | Curry descriptions claim vegan and gluten free against the labels | Major | P2 | DB, catalogue | none | QAFRESCO-39 (open) | Read-only query on the hosted database, 10 rows; no screen observed | No |
+| BUG-17 | The recipe category sits against the title | Minor | P3 | UI | none | FRESCO-1328 (open) | Owner's screenshots on staging, product code read | No |
+| BUG-18 | Three recipe categories shown without their accent | Minor | P3 | UI, DB | none | FRESCO-1329 (open) | Owner's screenshot on staging, read-only count | No |
 
 ## Observed in the retests, not filed
 
@@ -413,6 +459,8 @@ Open point: what the descriptions should say, and whether the recipes should nam
 
 ## What was not verified
 
+- BUG-15 closing retest on 2026-11-30: the recipe of the reported steps, "Tortitas", was not seen on screen because the test account excludes egg; its text was checked in the database. No other corrected recipe beyond the two shown was seen, and production was not tested. The QA browser could not pass the sign-in challenge of the staging app.
+- BUG-17 and BUG-18: mobile widths, dark mode, library filters and history were not checked.
 - BUG-15 and BUG-16 on 2026-11-30: the allergen and label comparison used the seed from before the fix, not an earlier copy of the hosted rows. The query for the other diet claims ("vegetariana", "sin lácteos", "keto", "sin huevo", "paleo") failed twice on the hosted database with a gateway error, so those were compared only on the seed.
 - The PO decided on 2026-11-23 on BUG-01 to BUG-05 and BUG-10. BUG-06 to BUG-09 come from Jira and are not confirmed with the PO. None was reproduced a second time before the retests of 2026-11-26.
 - Staging: the captcha blocked every authenticated flow in the UI session, so its evidence comes from the local stack. The Jira issues QAFRESCO-2, 4, 5 and 6 cite staging accounts (`qa-alergia`, `qa-vegano`); how those sessions got past the captcha is not recorded in this repository.
