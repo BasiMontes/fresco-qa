@@ -14,6 +14,8 @@ Defects found while testing the Fresco allergy-safe weekly menu. Sources are the
 
 **Retest of BUG-15 on 2026-11-30.** A read-only query on the hosted database found BUG-15 still open: 7 recipes announce spices that appear in neither their ingredients nor their steps, and 37 descriptions hold a listed word without its accent. Both counts match the local run of 2026-11-28. The FRESCO-1323 migration is applied there and the corrected description is stored. No screen of the hosted app was observed.
 
+**Retest of the BUG-15 fix on 2026-11-30.** The product corrected the listed descriptions and eight names (FRESCO-1326, commit `402eaf89`). Read-only queries on the hosted database passed the four checks agreed for that fix: the query of the Jira issue returns only the curry recipe, no active name or description holds a listed word without its accent or "seitan", the 43 descriptions and 8 names hold the approved texts, and the allergens and diet labels of those recipes match the seed from before the fix. BUG-15 stays open: 5 other active recipes announce spices or herbs that appear in neither their ingredients, quantities nor steps. The query of the issue did not search for those phrases. The same sweep produced BUG-16 (QAFRESCO-39). No screen of the hosted app was observed.
+
 Severity scale: Major (wrong behaviour on health or money data), Minor (wrong but low impact), Question (behaviour that may be intended). Priority: P1 fix before release, P2 should fix, P3 nice to fix.
 
 ## BUG-01 Vegan diet silently stores allergens the user did not choose
@@ -339,8 +341,8 @@ Actual: `pescado` stays selected and unlocked, and the profile is saved without 
 | Area | DB, catalogue |
 | Linked case / AC | none in `docs/test-cases.md` |
 | Jira key | QAFRESCO-38 (filed 2026-11-27) |
-| Status | Open. Partly fixed (FRESCO-1323): the description of "Crema de calabacín con queso fresco" passed a local retest on 2026-11-28. On the hosted database on 2026-11-30, 7 of the 8 "con especias" recipes remain and 37 descriptions still hold a listed word without its accent |
-| Evidence | Read-only queries on the hosted database on 2026-11-27, reproduced in the Jira issue. Retest of 2026-11-28 on a local seeded database, comment on the Jira issue; the corrected description was observed on screen, and the remaining cases were counted by query without rechecking their steps. Retest of 2026-11-30, read-only query on the hosted database, comment on the Jira issue; ingredients and steps of the remaining spice cases were reviewed |
+| Status | Open. The reported cases are fixed (FRESCO-1323 and FRESCO-1326) and passed on the hosted database on 2026-11-30. Remaining: 3 recipes announce spices and 2 announce herbs they do not list (`d2ce987f`, `e994c27d`, `0aff1ed8`, `d4c3e7c4`, `ead3a62f`) |
+| Evidence | Read-only queries on the hosted database on 2026-11-27, reproduced in the Jira issue. Retest of 2026-11-28 on a local seeded database, comment on the Jira issue; the corrected description was observed on screen, and the remaining cases were counted by query without rechecking their steps. Retest of 2026-11-30, read-only query on the hosted database, comment on the Jira issue; ingredients and steps of the remaining spice cases were reviewed. Retest of the FRESCO-1326 fix on 2026-11-30, read-only queries on the hosted database compared with the seed from before the fix, comment on the Jira issue; no screen observed |
 | Automated coverage | None |
 
 Steps:
@@ -352,6 +354,28 @@ Expected (proposed by QA): the description is written with its accents and only 
 Actual: 8 active recipes say "con especias" and list no spice in their ingredients or steps, salt and garlic aside. At least 38 active descriptions hold a word without its accent, mostly "mediterraneo" (17) and "guarnicion" (16).
 
 Open point: whether "con especias" is filler text or those recipes miss ingredients, in which case their allergens need a review.
+
+## BUG-16 Curry descriptions claim vegan and gluten free against the recipe labels
+
+| Field | Value |
+|---|---|
+| Severity / Priority | Major / P2, proposed by QA (Jira priority High). Visible text contradicts labels withdrawn for food safety |
+| Area | DB, catalogue |
+| Linked case / AC | none in `docs/test-cases.md` |
+| Jira key | QAFRESCO-39 (filed 2026-11-30) |
+| Status | Open |
+| Evidence | Read-only query on the hosted database on 2026-11-30, 10 rows, reproduced in the Jira issue. The product code was read to confirm that the recipe page shows the description, the granted diet labels and the allergens. No screen observed; the diet and allergen filter was not exercised |
+| Automated coverage | None |
+
+Steps:
+1. Open the recipe page of "Curry de leche de coco con lima" from the library.
+2. Compare the description with the diet labels and allergens on the same page.
+
+Expected (proposed by QA): the description claims no diet that the recipe labels do not grant.
+
+Actual: 10 active recipes say "apta vegana, sin gluten" while their `vegano`, `sin_gluten` and `vegetariano` labels are false and they declare mustard and soy. The product migrations `20261104110000` and `20261104120000` withdrew those labels because the recipes do not specify the curry paste; the descriptions kept the claim.
+
+Open point: what the descriptions should say, and whether the recipes should name the curry paste among their ingredients.
 
 ## Summary
 
@@ -371,7 +395,8 @@ Open point: whether "con especias" is filler text or those recipes miss ingredie
 | BUG-12 | The onboarding accepts more than 10 people in total and shows an unrelated error | Minor | P3 | UI, validation | TC-08 | QAFRESCO-34 (closed 2026-11-26) | Reproduced live, two screenshots and the failing request; retest passed | No |
 | BUG-13 | The next week's menu gets no budget warning | Medium | P2 | UI, DB | TC-17 | QAFRESCO-36 (closed 2026-11-27) | One UI run, stored menu read in the DB; retest passed | `UI-TC-17-*` |
 | BUG-14 | Turning a diet off keeps its allergen selected and saved | Minor | P3 | UI, DB | TC-16 | QAFRESCO-37 (closed 2026-11-27) | One UI run, stored profile read in the DB; retest passed on the agreed result | `UI-TC-16-*` |
-| BUG-15 | Recipe descriptions without accents or announcing absent spices | Minor | P3 | DB, catalogue | none | QAFRESCO-38 (open) | Read-only queries on the hosted database; partial local retest; hosted retest on 2026-11-30 still failing | No |
+| BUG-15 | Recipe descriptions without accents or announcing absent spices | Minor | P3 | DB, catalogue | none | QAFRESCO-38 (open) | Read-only queries on the hosted database; partial local retest; hosted fix retest on 2026-11-30 passed on the reported cases, 5 more found | No |
+| BUG-16 | Curry descriptions claim vegan and gluten free against the labels | Major | P2 | DB, catalogue | none | QAFRESCO-39 (open) | Read-only query on the hosted database, 10 rows; no screen observed | No |
 
 ## Observed in the retests, not filed
 
@@ -388,6 +413,7 @@ Open point: whether "con especias" is filler text or those recipes miss ingredie
 
 ## What was not verified
 
+- BUG-15 and BUG-16 on 2026-11-30: the allergen and label comparison used the seed from before the fix, not an earlier copy of the hosted rows. The query for the other diet claims ("vegetariana", "sin lácteos", "keto", "sin huevo", "paleo") failed twice on the hosted database with a gateway error, so those were compared only on the seed.
 - The PO decided on 2026-11-23 on BUG-01 to BUG-05 and BUG-10. BUG-06 to BUG-09 come from Jira and are not confirmed with the PO. None was reproduced a second time before the retests of 2026-11-26.
 - Staging: the captcha blocked every authenticated flow in the UI session, so its evidence comes from the local stack. The Jira issues QAFRESCO-2, 4, 5 and 6 cite staging accounts (`qa-alergia`, `qa-vegano`); how those sessions got past the captcha is not recorded in this repository.
 - BUG-02 and QAFRESCO-2 report different figures (94.95 EUR against 35 EUR, and 97.32 EUR against 90 EUR); the match is on the behaviour, not on the run.
