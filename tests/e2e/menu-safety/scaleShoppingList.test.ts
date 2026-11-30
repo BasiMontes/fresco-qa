@@ -4,6 +4,7 @@ import type { ShoppingAisle } from '@schemas/shopping.types';
 import type { ApiFixture, UiFixture } from '@TestFixture';
 
 import DataFactory from '@data/DataFactory';
+import { FAMILIA_BASELINE } from '@data/personas';
 import { toHousehold } from '@schemas/profiles.types';
 import { config, expect, test } from '@TestFixture';
 import { runUnlessRateLimited } from '@utils/quota';
@@ -14,6 +15,12 @@ const ROLE = 'presupuesto';
 const ONE_PERSON: Household = { num_personas: 1, adultos: 1, ninos: 0 };
 const FOUR_PEOPLE: Household = { num_personas: 4, adultos: 4, ninos: 0 };
 const TEN_PEOPLE: Household = { num_personas: 10, adultos: 10, ninos: 0 };
+// QAFRESCO-35: a child counts as 0.7 of an adult serving, so 2 adults and 2 children eat 3.4.
+const SCALED_HOUSEHOLDS = [
+  { household: FOUR_PEOPLE, servings: 4 },
+  { household: FAMILIA_BASELINE, servings: 3.4 },
+  { household: TEN_PEOPLE, servings: 10 },
+];
 
 interface ListRequest {
   api: ApiFixture
@@ -50,7 +57,7 @@ test.describe('TC-07: Shopping list quantities scale with household size', () =>
     }
   });
 
-  test('UI-TC-07-1: should keep the same grouped ingredients and multiply their quantities when one menu is listed for 1, 4 and 10 people', async ({ test: fixture }) => {
+  test('UI-TC-07-1: should keep the same grouped ingredients and multiply their quantities by adult servings when one menu is listed for 1 and 4 adults, 2 adults with 2 children, and 10 adults', async ({ test: fixture }) => {
     const { ui } = fixture;
     const api = fixture.api.asRole(ROLE);
     const week = DataFactory.currentIsoWeekInMadrid();
@@ -72,14 +79,13 @@ test.describe('TC-07: Shopping list quantities scale with household size', () =>
     const single = baseQuantities(baseline);
     expect(rowsThatWouldExposeAnUnscaledList(single), 'positive control: rows that would expose an unscaled list').toBeGreaterThan(0);
 
-    const listsByPeople = new Map([[ONE_PERSON.num_personas, single]]);
-    for (const household of [FOUR_PEOPLE, TEN_PEOPLE]) {
-      const people = household.num_personas;
+    const listsByServings = new Map([[ONE_PERSON.num_personas, single]]);
+    for (const { household, servings } of SCALED_HOUSEHOLDS) {
       const scaled = baseQuantities(await generateListFor({ api, ui, planId: menu.planId, household }));
-      expect([...scaled.keys()].sort(), `aisles, ingredients and units for ${people} people`).toEqual([...single.keys()].sort());
-      listsByPeople.set(people, scaled);
+      expect([...scaled.keys()].sort(), `aisles, ingredients and units for ${servings} servings`).toEqual([...single.keys()].sort());
+      listsByServings.set(servings, scaled);
     }
-    expect(rowsOutOfProportion(listsByPeople), 'quantities out of proportion to the number of people').toEqual([]);
+    expect(rowsOutOfProportion(listsByServings), 'quantities out of proportion to the adult servings').toEqual([]);
 
     const after = await api.mealPlans.readMenuForWeek(week);
     expect(after.rows.map(row => `${row.id} ${row.recipe_id}`).sort(), 'every list came from the same recipes')

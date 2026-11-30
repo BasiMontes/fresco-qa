@@ -20,6 +20,8 @@ Defects found while testing the Fresco allergy-safe weekly menu. Sources are the
 
 **Fix and retest of BUG-16 on 2026-11-30.** At the owner's request the QA session wrote the fix in the product (FRESCO-1331, pull request 1130, migration `20261130145000`), applied it after the owner approved, and retested it, so this retest is not independent. Read-only queries on the hosted database, compared with a copy of the rows taken just before applying, passed the four database criteria. The owner showed one corrected recipe page in the staging app, and BUG-16 (QAFRESCO-39) was closed. Staging and production share that database.
 
+**Closing retests of BUG-17 to BUG-19 on 2026-11-30.** BUG-17 and BUG-18 passed on a disposable local stack at the product staging head and were closed after the owner showed one staging screen. BUG-19 was fixed by the QA session and passed on the hosted database. All three are product tickets.
+
 Severity scale: Major (wrong behaviour on health or money data), Minor (wrong but low impact), Question (behaviour that may be intended). Priority: P1 fix before release, P2 should fix, P3 nice to fix.
 
 ## BUG-01 Vegan diet silently stores allergens the user did not choose
@@ -389,7 +391,7 @@ Agreed result: each description keeps its dish and drops "apta vegana, sin glute
 | Area | UI |
 | Linked case / AC | none in `docs/test-cases.md` |
 | Jira key | FRESCO-1328 (filed 2026-11-30, product project) |
-| Status | Open |
+| Status | **Fixed; retest passed on 2026-11-30** (pull request 1129). Four criteria on a local stack, desktop and mobile; the gap seen in the owner's staging screenshot |
 | Evidence | The owner's screenshots of the staging app on 2026-11-30. The product code was read: the category line and the title have no spacing between them |
 | Automated coverage | None |
 
@@ -409,7 +411,7 @@ Actual: the category touches the top of the title.
 | Area | UI, DB |
 | Linked case / AC | none in `docs/test-cases.md` |
 | Jira key | FRESCO-1329 (filed 2026-11-30, product project) |
-| Status | Open |
+| Status | **Fixed; retest passed on 2026-11-30** (pull request 1129). All four screens on a local stack; "LÁCTEOS" seen in the owner's staging screenshot |
 | Evidence | The owner's screenshot of the staging app on 2026-11-30 and a read-only count on the staging database. The product code was read: the stored category value is printed as it is |
 | Automated coverage | None |
 
@@ -431,7 +433,7 @@ Open point: the stored value is also a key in the product code, so the visible l
 | Area | DB, catalogue |
 | Linked case / AC | none in `docs/test-cases.md` |
 | Jira key | FRESCO-1330 (filed 2026-11-30, product project) |
-| Status | Open |
+| Status | **Fixed; retest passed on 2026-11-30** (pull request 1132). Read-only queries on the hosted database; no screen observed, retest not independent |
 | Evidence | Read-only query on the staging database on 2026-11-30, 4 rows. No screen observed |
 | Automated coverage | None |
 
@@ -463,9 +465,9 @@ Actual: the sentence holds an extra "y" after "coco".
 | BUG-14 | Turning a diet off keeps its allergen selected and saved | Minor | P3 | UI, DB | TC-16 | QAFRESCO-37 (closed 2026-11-27) | One UI run, stored profile read in the DB; retest passed on the agreed result | `UI-TC-16-*` |
 | BUG-15 | Recipe descriptions without accents or announcing absent spices | Minor | P3 | DB, catalogue | none | QAFRESCO-38 (closed 2026-11-30) | Read-only queries on the hosted database; two fix rounds retested, the second passed; two recipe pages seen in the owner's screenshots | No |
 | BUG-16 | Curry descriptions claim vegan and gluten free against the labels | Major | P2 | DB, catalogue | none | QAFRESCO-39 (closed 2026-11-30) | Read-only query on the hosted database, 10 rows; fix retested there, one recipe page seen in the owner's screenshot; retest not independent | No |
-| BUG-17 | The recipe category sits against the title | Minor | P3 | UI | none | FRESCO-1328 (open) | Owner's screenshots on staging, product code read | No |
-| BUG-18 | Three recipe categories shown without their accent | Minor | P3 | UI, DB | none | FRESCO-1329 (open) | Owner's screenshot on staging, read-only count | No |
-| BUG-19 | Four descriptions with an extra word | Minor | P3 | DB, catalogue | none | FRESCO-1330 (open) | Read-only query on the staging database; no screen observed | No |
+| BUG-17 | The recipe category sits against the title | Minor | P3 | UI | none | FRESCO-1328 (closed 2026-11-30) | Owner's screenshots on staging, product code read | No |
+| BUG-18 | Three recipe categories shown without their accent | Minor | P3 | UI, DB | none | FRESCO-1329 (closed 2026-11-30) | Owner's screenshot on staging, read-only count | No |
+| BUG-19 | Four descriptions with an extra word | Minor | P3 | DB, catalogue | none | FRESCO-1330 (closed 2026-11-30) | Read-only query on the staging database; no screen observed | No |
 
 ## Observed in the retests, not filed
 
