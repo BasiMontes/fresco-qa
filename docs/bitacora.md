@@ -197,3 +197,9 @@ Append-only project log. Every relevant milestone adds one entry at the bottom: 
 **What**: Retested FRESCO-1323 on a disposable local stack built from fresco-app 9ee58eb8. The courgette cream now says what it contains, on the database and on the recipe screen, and its migration changes the old text without touching a different one. QAFRESCO-38 stays open: 7 of 8 recipes still announce spices they do not list, and 37 descriptions still hold a listed word without its accent. The owner approved the comment on the Jira issue. The hosted database was not queried.
 **Why**: One of the cases of the open defect had a fix on the product main branch.
 **Next**: Retest QAFRESCO-38 again when the other descriptions are fixed.
+
+## 2026-11-30 - QAFRESCO-35, 38 and 39 closed, product defects fixed
+
+**What**: Retested and closed the two catalogue text defects (QAFRESCO-38 and QAFRESCO-39) and delivered the child serving rule (QAFRESCO-35). Filed and closed three product defects seen on the way (FRESCO-1328 to FRESCO-1330). At the owner's request this QA session wrote the product fixes FRESCO-1330 to FRESCO-1332, so their retests are not independent. TC-07 now covers a family with children. Evidence levels per bug are in `docs/bugs-found.md`.
+**Why**: The owner asked to clear the QA board.
+**Next**: Only the owner's course closing tasks remain on the board (QAFRESCO-28). A shopping list generated on the hosted database by an account with children has not been observed.
