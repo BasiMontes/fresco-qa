@@ -12,6 +12,8 @@ Defects found while testing the Fresco allergy-safe weekly menu. Sources are the
 
 **Partial retest of BUG-15 on 2026-11-28.** The product fixed one of its descriptions (FRESCO-1323, commit `0d295110`). That change passed on a disposable local stack built from `fresco-app` commit `9ee58eb8`: stored text, ingredients, recipe screen, and the migration on the old text and on a different one inside a rolled back transaction. BUG-15 stays open. The hosted database was not queried.
 
+**Retest of BUG-15 on 2026-11-30.** A read-only query on the hosted database found BUG-15 still open: 7 recipes announce spices that appear in neither their ingredients nor their steps, and 37 descriptions hold a listed word without its accent. Both counts match the local run of 2026-11-28. The FRESCO-1323 migration is applied there and the corrected description is stored. No screen of the hosted app was observed.
+
 Severity scale: Major (wrong behaviour on health or money data), Minor (wrong but low impact), Question (behaviour that may be intended). Priority: P1 fix before release, P2 should fix, P3 nice to fix.
 
 ## BUG-01 Vegan diet silently stores allergens the user did not choose
@@ -337,8 +339,8 @@ Actual: `pescado` stays selected and unlocked, and the profile is saved without 
 | Area | DB, catalogue |
 | Linked case / AC | none in `docs/test-cases.md` |
 | Jira key | QAFRESCO-38 (filed 2026-11-27) |
-| Status | Open. Partly fixed (FRESCO-1323): the description of "Crema de calabacín con queso fresco" passed a local retest on 2026-11-28. On that seeded database, 7 of the 8 "con especias" recipes remain and 37 descriptions still hold a listed word without its accent |
-| Evidence | Read-only queries on the hosted database on 2026-11-27, reproduced in the Jira issue. Retest of 2026-11-28 on a local seeded database, comment on the Jira issue; the corrected description was observed on screen. The remaining cases were counted by query and their steps were not rechecked |
+| Status | Open. Partly fixed (FRESCO-1323): the description of "Crema de calabacín con queso fresco" passed a local retest on 2026-11-28. On the hosted database on 2026-11-30, 7 of the 8 "con especias" recipes remain and 37 descriptions still hold a listed word without its accent |
+| Evidence | Read-only queries on the hosted database on 2026-11-27, reproduced in the Jira issue. Retest of 2026-11-28 on a local seeded database, comment on the Jira issue; the corrected description was observed on screen, and the remaining cases were counted by query without rechecking their steps. Retest of 2026-11-30, read-only query on the hosted database, comment on the Jira issue; ingredients and steps of the remaining spice cases were reviewed |
 | Automated coverage | None |
 
 Steps:
@@ -369,7 +371,7 @@ Open point: whether "con especias" is filler text or those recipes miss ingredie
 | BUG-12 | The onboarding accepts more than 10 people in total and shows an unrelated error | Minor | P3 | UI, validation | TC-08 | QAFRESCO-34 (closed 2026-11-26) | Reproduced live, two screenshots and the failing request; retest passed | No |
 | BUG-13 | The next week's menu gets no budget warning | Medium | P2 | UI, DB | TC-17 | QAFRESCO-36 (closed 2026-11-27) | One UI run, stored menu read in the DB; retest passed | `UI-TC-17-*` |
 | BUG-14 | Turning a diet off keeps its allergen selected and saved | Minor | P3 | UI, DB | TC-16 | QAFRESCO-37 (closed 2026-11-27) | One UI run, stored profile read in the DB; retest passed on the agreed result | `UI-TC-16-*` |
-| BUG-15 | Recipe descriptions without accents or announcing absent spices | Minor | P3 | DB, catalogue | none | QAFRESCO-38 (open) | Read-only queries on the hosted database; partial local retest | No |
+| BUG-15 | Recipe descriptions without accents or announcing absent spices | Minor | P3 | DB, catalogue | none | QAFRESCO-38 (open) | Read-only queries on the hosted database; partial local retest; hosted retest on 2026-11-30 still failing | No |
 
 ## Observed in the retests, not filed
 
