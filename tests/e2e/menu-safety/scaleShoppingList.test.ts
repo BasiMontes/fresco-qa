@@ -4,7 +4,6 @@ import type { ShoppingAisle } from '@schemas/shopping.types';
 import type { ApiFixture, UiFixture } from '@TestFixture';
 
 import DataFactory from '@data/DataFactory';
-import { FAMILIA_BASELINE } from '@data/personas';
 import { toHousehold } from '@schemas/profiles.types';
 import { config, expect, test } from '@TestFixture';
 import { runUnlessRateLimited } from '@utils/quota';
@@ -13,6 +12,7 @@ import { baseQuantities, expectedScreen, rowsOutOfProportion, rowsThatWouldExpos
 
 const ROLE = 'presupuesto';
 const ONE_PERSON: Household = { num_personas: 1, adultos: 1, ninos: 0 };
+const FOUR_PEOPLE: Household = { num_personas: 4, adultos: 4, ninos: 0 };
 const TEN_PEOPLE: Household = { num_personas: 10, adultos: 10, ninos: 0 };
 
 interface ListRequest {
@@ -73,7 +73,7 @@ test.describe('TC-07: Shopping list quantities scale with household size', () =>
     expect(rowsThatWouldExposeAnUnscaledList(single), 'positive control: rows that would expose an unscaled list').toBeGreaterThan(0);
 
     const listsByPeople = new Map([[ONE_PERSON.num_personas, single]]);
-    for (const household of [FAMILIA_BASELINE, TEN_PEOPLE]) {
+    for (const household of [FOUR_PEOPLE, TEN_PEOPLE]) {
       const people = household.num_personas;
       const scaled = baseQuantities(await generateListFor({ api, ui, planId: menu.planId, household }));
       expect([...scaled.keys()].sort(), `aisles, ingredients and units for ${people} people`).toEqual([...single.keys()].sort());

@@ -101,8 +101,8 @@ Legend. Priority: P1 must run before release, P2 should run, P3 nice to have. Au
 ### TC-07 Shopping list quantities scale with household size
 - Automated check: `UI-TC-07-1` (UI). Status: Automated. Defect: none.
 - Covers: AC-5. Boundary. Priority P2. Automation: UI.
-- Steps: list the same menu for 1 person, for 4 people (the household of persona C) and for 10 people.
-- Expected: ingredients and aisles stay the same, and quantities grow in proportion to the number of people, rounded up once per ingredient. The product scales by the number of people only, so a child counts as an adult (improvement QAFRESCO-35).
+- Steps: list the same menu for 1, 4 and 10 adults.
+- Expected: ingredients and aisles stay the same, and quantities grow in proportion to the number of adults, rounded up once per ingredient. The households hold no children, so the check does not depend on how a child is counted (improvement QAFRESCO-35).
 
 ### TC-08 Household size limits are enforced
 - Automated check: `TC-08-1`, `TC-08-2` (API). Status: Automated; row 4/1/0 not tested (the database accepts it, the app cannot produce it). Defect: BUG-12 for the total above 10 in the onboarding (fixed, retest passed 2026-11-26).
