@@ -203,3 +203,9 @@ Append-only project log. Every relevant milestone adds one entry at the bottom: 
 **What**: Retested and closed the two catalogue text defects (QAFRESCO-38 and QAFRESCO-39) and delivered the child serving rule (QAFRESCO-35). Filed and closed three product defects seen on the way (FRESCO-1328 to FRESCO-1330). At the owner's request this QA session wrote the product fixes FRESCO-1330 to FRESCO-1332, so their retests are not independent. TC-07 now covers a family with children. Evidence levels per bug are in `docs/bugs-found.md`.
 **Why**: The owner asked to clear the QA board.
 **Next**: Only the owner's course closing tasks remain on the board (QAFRESCO-28). A shopping list generated on the hosted database by an account with children has not been observed.
+
+## 2026-12-01 - Household editing delivered and retested; aisle defect recorded
+
+**What**: Recorded two product items from 2026-11-30 and 2026-12-01. FRESCO-1334 (BUG-20): catalogue ingredients listed under "Otros", fixed, promoted and closed on 2026-11-30. FRESCO-1333: the household can now be edited from the preferences; it was merged, its migration applied, promoted, retested in a browser on the staging app with a test account, and closed on 2026-12-01. The QA session wrote both product changes, so neither retest is independent. The first browser sign-in of that retest left the test account password in two local, ignored Playwright snapshots; they were deleted and a search of the session folders found no other copy. The README bug table was brought up to date.
+**Why**: The owner asked to finish FRESCO-1333 and to bring the QA documents up to date.
+**Next**: Two intermittent end-to-end scenarios of the product's shopping list have no ticket. QAFRESCO-28 stays open.

@@ -22,6 +22,10 @@ Defects found while testing the Fresco allergy-safe weekly menu. Sources are the
 
 **Closing retests of BUG-17 to BUG-19 on 2026-11-30.** BUG-17 and BUG-18 passed on a disposable local stack at the product staging head and were closed after the owner showed one staging screen. BUG-19 was fixed by the QA session and passed on the hosted database. All three are product tickets.
 
+**BUG-20 on 2026-11-30.** The check of a hosted shopping list showed ingredients under "Otros". BUG-20 was filed as FRESCO-1334, fixed by the QA session (pull request 1136) and closed after a retest on the shared database.
+
+**Household editing, FRESCO-1333, on 2026-12-01.** The household could not be changed after onboarding. The owner filed it as a product task, not a defect, so it has no BUG number. The QA session wrote the change (pull request 1137). The retest ran in a browser on the staging app, at product commit `a0400378`, with a test account: the household card saved and reloaded, the stale list banner appeared, and the updated quantities followed the new household and returned to the first values when it was restored. It is not independent.
+
 Severity scale: Major (wrong behaviour on health or money data), Minor (wrong but low impact), Question (behaviour that may be intended). Priority: P1 fix before release, P2 should fix, P3 nice to fix.
 
 ## BUG-01 Vegan diet silently stores allergens the user did not choose
@@ -445,6 +449,28 @@ Expected (proposed by QA): "Boles de coco con semillas de girasol", with the res
 
 Actual: the sentence holds an extra "y" after "coco".
 
+## BUG-20 Catalogue ingredients listed under "Otros" instead of their aisle
+
+| Field | Value |
+|---|---|
+| Severity / Priority | Minor / P2 (Jira priority Medium). The list loses its grouping by aisle for those items |
+| Area | Edge Function, shopping list |
+| Linked case / AC | TC-07 / AC-5. TC-07 compares the aisles on screen with the stored list, so it did not detect the gap |
+| Jira key | FRESCO-1334 (filed 2026-11-30, product project) |
+| Status | **Fixed; retest passed on 2026-11-30** (pull request 1136). The QA session wrote the fix, so the retest is not independent |
+| Evidence | On 2026-11-30 the aisle function of the product (`9065b54f`) ran over the catalogue ingredients, read without writing: 86 of 275 ingredients in active recipes fell into "Otros", in 191 of 639 active recipes. A list generated on the shared database showed two of them there. Retest on the shared database after the deployment: one list of 20 items with no "Otros" section, text pasted by the owner and compared with the stored list |
+| Automated coverage | None in this repository. The product repository holds two tests added with the fix |
+
+Steps:
+1. Generate the shopping list of a menu whose recipes use "queso gruyere" or "membrillo".
+2. Look at the aisle that holds each ingredient.
+
+Expected (proposed by QA): every ingredient of an active recipe appears in its aisle, and "Otros" holds only what is chosen on purpose.
+
+Actual: the aisle map matches names exactly, and the names it did not know appeared under "Otros".
+
+Open point: names that enter a list through ingredient substitutions were not reviewed.
+
 ## Summary
 
 | ID | Title | Severity | Priority | Area | Case | Jira | Evidence level | Automated |
@@ -468,6 +494,7 @@ Actual: the sentence holds an extra "y" after "coco".
 | BUG-17 | The recipe category sits against the title | Minor | P3 | UI | none | FRESCO-1328 (closed 2026-11-30) | Owner's screenshots on staging, product code read | No |
 | BUG-18 | Three recipe categories shown without their accent | Minor | P3 | UI, DB | none | FRESCO-1329 (closed 2026-11-30) | Owner's screenshot on staging, read-only count | No |
 | BUG-19 | Four descriptions with an extra word | Minor | P3 | DB, catalogue | none | FRESCO-1330 (closed 2026-11-30) | Read-only query on the staging database; no screen observed | No |
+| BUG-20 | Catalogue ingredients listed under "Otros" | Minor | P2 | Edge Function | TC-07 | FRESCO-1334 (closed 2026-11-30) | Product function run over the catalogue; one list retested on the shared database; retest not independent | No |
 
 ## Observed in the retests, not filed
 
@@ -478,6 +505,7 @@ Actual: the sentence holds an extra "y" after "coco".
 - The next week's menu stores no estimated cost and the app shows none for it (2026-11-27).
 - The description of "Crema de calabacín con queso fresco", first seen in the seed, is part of BUG-15.
 
+- The stale list banner says that what is marked as bought is kept, but an item comes back unmarked when the needed quantity grows. The product code does this on purpose (FRESCO-1010); the wording can mislead (2026-12-01).
 - Ten curry recipes list no curry paste or powder among their ingredients, quantities or steps (2026-11-30). Not filed by the owner's decision: on 2026-11-04 the product withdrew the diet labels and kept the ingredients (FRESCO-1092 and FRESCO-1118). The effect on the shopping list was not tested.
 
 ## Dropped after verification
@@ -486,6 +514,8 @@ Actual: the sentence holds an extra "y" after "coco".
 
 ## What was not verified
 
+- BUG-20 retest on 2026-11-30: one list, in which only two ingredients had been under "Otros" before. The hosted screen was not seen.
+- FRESCO-1333 retest on 2026-12-01: the list offered no suggestion, so keeping added suggestions was not tried. Past weeks and the production URL were not checked.
 - BUG-16 retest on 2026-11-30: one of the ten recipe pages was seen, the diet and allergen filter was not exercised, and nobody other than its author reviewed the fix.
 - BUG-15 closing retest on 2026-11-30: the recipe of the reported steps, "Tortitas", was not seen on screen because the test account excludes egg; its text was checked in the database. No other corrected recipe beyond the two shown was seen, and production was not tested. The QA browser could not pass the sign-in challenge of the staging app.
 - BUG-17 and BUG-18: mobile widths, dark mode, library filters and history were not checked.
@@ -499,6 +529,6 @@ Actual: the sentence holds an extra "y" after "coco".
 - BUG-01: the control that adds the allergens is `DIETA_IMPLIED_ALERGENOS` in the product code; the summary screen lists them, as checked live.
 - BUG-02: whether the estimate and the budget rule use different calculations.
 - Older menus in the shared database that contain a declared allergen (F-02, F-03 in `docs/session-reports/db-session.md`) are unresolved and are not listed as defects.
-- Shopping list, profile edits after generation, account deletion and export were not exercised. Slot swap was tried only in the second retest of 2026-11-26.
+- In the testing up to 2026-11-26, shopping list, profile edits after generation, account deletion and export were not exercised. Slot swap was tried only in the second retest of 2026-11-26.
 - The retests of 2026-11-26 tried the interface only on local stacks, not on production or staging. Legacy allergens, a past week, budget values, old warnings, Pro grants and a retired recipe were prepared by writing to a local database. The reconcile job used a dummy Stripe key.
 - The retest of 2026-11-27 also used only a local stack. The household size, budgets, a past week, an unrelated warning, one menu slot and profile resets were written to the local database. The screen checks ran with the app on port 3100 behind a browser mapping of `localhost:3000`, because another project held port 3000. Budget changes through the interface were not tried.

@@ -66,7 +66,7 @@ This project measures test-case coverage, not code coverage; no code-coverage pe
 
 ### Bugs found
 
-The product owner decided on the candidates on 2026-11-23. A retest on 2026-11-26, on a local stack of the product, passed BUG-01, 02, 07, 08 and 12 and found BUG-13 and BUG-14. A second one the same day passed BUG-05, 09, 10 and 11 and failed BUG-06. A third one on 2026-11-27 passed BUG-03, 06, 13 and 14. BUG-15 was filed the same day and is open; a partial retest on 2026-11-28 passed the one description fixed so far (`docs/bugs-found.md`).
+The product owner decided on the candidates on 2026-11-23. A retest on 2026-11-26, on a local stack of the product, passed BUG-01, 02, 07, 08 and 12 and found BUG-13 and BUG-14. A second one the same day passed BUG-05, 09, 10 and 11 and failed BUG-06. A third one on 2026-11-27 passed BUG-03, 06, 13 and 14. BUG-15 was filed the same day. On 2026-11-30 BUG-15 to BUG-19 passed their retests and BUG-20 was filed, fixed and retested; some of those retests are not independent (`docs/bugs-found.md`).
 
 | ID | Title | Severity | Status | Jira |
 |---|---|---|---|---|
@@ -84,7 +84,12 @@ The product owner decided on the candidates on 2026-11-23. A retest on 2026-11-2
 | BUG-12 | The onboarding accepts more than 10 people in total and shows an unrelated error | Minor | Fixed, retest passed | QAFRESCO-34 |
 | BUG-13 | The next week's menu gets no budget warning | Medium | Fixed, retest passed | QAFRESCO-36 |
 | BUG-14 | Turning a diet off keeps its allergen selected and saved | Minor | Closed, retest passed: only what the diet added in that edit is removed | QAFRESCO-37 |
-| BUG-15 | Recipe descriptions without accents, or announcing spices the recipe does not list | Minor | Open | QAFRESCO-38 |
+| BUG-15 | Recipe descriptions without accents, or announcing spices the recipe does not list | Minor | Closed, retest passed in two rounds | QAFRESCO-38 |
+| BUG-16 | Curry descriptions claim vegan and gluten free against the recipe labels | Major | Fixed, retest passed | QAFRESCO-39 |
+| BUG-17 | The recipe category sits against the title | Minor | Fixed, retest passed | FRESCO-1328 |
+| BUG-18 | Three recipe categories are shown without their accent | Minor | Fixed, retest passed | FRESCO-1329 |
+| BUG-19 | Four descriptions with an extra word | Minor | Fixed, retest passed | FRESCO-1330 |
+| BUG-20 | Catalogue ingredients listed under "Otros" instead of their aisle | Minor | Fixed, retest passed | FRESCO-1334 |
 
 ## Learnings
 
