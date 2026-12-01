@@ -209,3 +209,9 @@ Append-only project log. Every relevant milestone adds one entry at the bottom: 
 **What**: Recorded two product items from 2026-11-30 and 2026-12-01. FRESCO-1334 (BUG-20): catalogue ingredients listed under "Otros", fixed, promoted and closed on 2026-11-30. FRESCO-1333: the household can now be edited from the preferences; it was merged, its migration applied, promoted, retested in a browser on the staging app with a test account, and closed on 2026-12-01. The QA session wrote both product changes, so neither retest is independent. The first browser sign-in of that retest left the test account password in two local, ignored Playwright snapshots; they were deleted and a search of the session folders found no other copy. The README bug table was brought up to date.
 **Why**: The owner asked to finish FRESCO-1333 and to bring the QA documents up to date.
 **Next**: Two intermittent end-to-end scenarios of the product's shopping list have no ticket. QAFRESCO-28 stays open.
+
+## 2026-12-01 - Two intermittent scenarios explained and the list banner defect filed
+
+**What**: Read the CI logs of the two intermittent shopping list scenarios of the product. One reloads before the bought mark is saved (inferred, FRESCO-1336). The other followed a 502 from the local CI gateway on the save, cause unknown (comment on FRESCO-1219). Filed the stale list banner wording as FRESCO-1337 (BUG-21). Details in `docs/bugs-found.md`.
+**Why**: Both items were pending from the FRESCO-1333 session.
+**Next**: FRESCO-1336, FRESCO-1337 and FRESCO-1219 are open in the product project. The product feature and API maps are still to be refreshed. QAFRESCO-28 stays open.

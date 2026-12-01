@@ -66,7 +66,7 @@ This project measures test-case coverage, not code coverage; no code-coverage pe
 
 ### Bugs found
 
-The product owner decided on the candidates on 2026-11-23. A retest on 2026-11-26, on a local stack of the product, passed BUG-01, 02, 07, 08 and 12 and found BUG-13 and BUG-14. A second one the same day passed BUG-05, 09, 10 and 11 and failed BUG-06. A third one on 2026-11-27 passed BUG-03, 06, 13 and 14. BUG-15 was filed the same day. On 2026-11-30 BUG-15 to BUG-19 passed their retests and BUG-20 was filed, fixed and retested; some of those retests are not independent (`docs/bugs-found.md`).
+The product owner decided on the candidates on 2026-11-23. A retest on 2026-11-26, on a local stack of the product, passed BUG-01, 02, 07, 08 and 12 and found BUG-13 and BUG-14. A second one the same day passed BUG-05, 09, 10 and 11 and failed BUG-06. A third one on 2026-11-27 passed BUG-03, 06, 13 and 14. BUG-15 was filed the same day. On 2026-11-30 BUG-15 to BUG-19 passed their retests and BUG-20 was filed, fixed and retested; some of those retests are not independent. BUG-21 was filed on 2026-12-01 and is open (`docs/bugs-found.md`).
 
 | ID | Title | Severity | Status | Jira |
 |---|---|---|---|---|
@@ -90,6 +90,7 @@ The product owner decided on the candidates on 2026-11-23. A retest on 2026-11-2
 | BUG-18 | Three recipe categories are shown without their accent | Minor | Fixed, retest passed | FRESCO-1329 |
 | BUG-19 | Four descriptions with an extra word | Minor | Fixed, retest passed | FRESCO-1330 |
 | BUG-20 | Catalogue ingredients listed under "Otros" instead of their aisle | Minor | Fixed, retest passed | FRESCO-1334 |
+| BUG-21 | The stale list banner promises to keep everything marked as bought | Minor | Open | FRESCO-1337 |
 
 ## Learnings
 
