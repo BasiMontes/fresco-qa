@@ -215,3 +215,9 @@ Append-only project log. Every relevant milestone adds one entry at the bottom: 
 **What**: Read the CI logs of the two intermittent shopping list scenarios of the product. One reloads before the bought mark is saved (inferred, FRESCO-1336). The other followed a 502 from the local CI gateway on the save, cause unknown (comment on FRESCO-1219). Filed the stale list banner wording as FRESCO-1337 (BUG-21). Details in `docs/bugs-found.md`.
 **Why**: Both items were pending from the FRESCO-1333 session.
 **Next**: FRESCO-1336, FRESCO-1337 and FRESCO-1219 are open in the product project. The product feature and API maps are still to be refreshed. QAFRESCO-28 stays open.
+
+## 2026-12-01 - List banner and flaky shopping scenario fixed, released and closed
+
+**What**: The QA session fixed FRESCO-1336 (the end-to-end step now waits for the bought mark to be saved, product pull request 1143) and FRESCO-1337, BUG-21 (new banner copy, pull request 1144). Local run: 20 of 20 repeats without retries, and the cause reproduced by delaying the save. The staging run on `2cca1d18` passed all end-to-end tests without retries. The banner was retested in a browser on the staging app with a test account. Another session promoted `2cca1d18` to production, and both tickets are closed. Neither verification is independent.
+**Why**: Both items were pending after being filed the same day.
+**Next**: FRESCO-1219 stays open. One timeout of the "Ver todas" scenario in a pull request run has no ticket. The banner was not viewed in production. The product feature and API maps are still to be refreshed. QAFRESCO-28 stays open.

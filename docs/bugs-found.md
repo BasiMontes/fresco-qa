@@ -28,6 +28,8 @@ Defects found while testing the Fresco allergy-safe weekly menu. Sources are the
 
 **BUG-21 and two intermittent product scenarios on 2026-12-01.** The stale list banner seen in that retest was filed as FRESCO-1337 and is open. Two shopping list scenarios of the product end-to-end suite had failed intermittently on 2026-11-30. Their causes were read from the CI server logs and matched to each failure by time. The first reloads the page before the bought mark is saved, an inference filed as the product task FRESCO-1336. The second failed twice after the local CI gateway answered 502 to the save, with the cause of that reset unknown; it was added as a comment to the open product task FRESCO-1219. Neither is a product defect with a BUG number.
 
+**BUG-21 closed and FRESCO-1336 fixed on 2026-12-01.** The QA session wrote both changes (product pull requests 1143 and 1144), so neither verification is independent. For FRESCO-1336 the scenario passed 20 repeats without retries on a local stack. The cause is no longer an inference: with the save delayed by three seconds the old step failed after the reload and the new one passed, and with a forced 502 the new step failed with the response status. For BUG-21 the new copy also says that items no longer needed disappear, which the text first proposed in the ticket left out; the owner approved it. The banner was seen on the staging app at product commit `2cca1d18`, at 1280 and 360 pixels wide. The same commit was deployed to production, where the screen was not viewed. The bought marks were not exercised again. FRESCO-1219 stays open. One unrelated scenario, "Tocar «Ver todas» en últimas recetas lleva al catálogo", timed out once in the pull request run of 1143 and passed on its retry; it has no ticket.
+
 Severity scale: Major (wrong behaviour on health or money data), Minor (wrong but low impact), Question (behaviour that may be intended). Priority: P1 fix before release, P2 should fix, P3 nice to fix.
 
 ## BUG-01 Vegan diet silently stores allergens the user did not choose
@@ -481,8 +483,8 @@ Open point: names that enter a list through ingredient substitutions were not re
 | Area | UI copy, shopping list |
 | Linked case / AC | none |
 | Jira key | FRESCO-1337 (filed 2026-12-01, product project) |
-| Status | **Open** |
-| Evidence | Browser retest of FRESCO-1333 on the staging app on 2026-12-01, product commit `a0400378`: 39 of 40 items pending with the banner shown, 40 pending after updating the list (screenshots kept locally). Product code read: the merge keeps the mark only when name and unit match and the needed quantity does not grow |
+| Status | **Closed** on 2026-12-01 (product pull request 1144). Retest not independent |
+| Evidence | Browser retest of FRESCO-1333 on the staging app on 2026-12-01, product commit `a0400378`: 39 of 40 items pending with the banner shown, 40 pending after updating the list (screenshots kept locally). Product code read: the merge keeps the mark only when name and unit match and the needed quantity does not grow. Retest of the new copy on the staging app, commit `2cca1d18`, at 1280 and 360 pixels; the household was restored and the list matched its starting state (screenshots kept locally) |
 | Automated coverage | None in this repository |
 
 Steps:
@@ -492,7 +494,9 @@ Steps:
 
 Expected (proposed by QA): the banner says that a bought item comes back unmarked when more of it is needed.
 
-Actual: the banner says "conservamos lo que ya tienes marcado como comprado y lo que añadiste tú", and the item comes back unmarked. The rule is intentional (FRESCO-1010); only the text is wrong.
+Actual: the banner says "conservamos lo que ya tienes marcado como comprado y lo que añadiste tú", and the item comes back unmarked. The rule is intentional (FRESCO-1010); only the text was wrong.
+
+Fixed text: "Tu menú o tu hogar han cambiado desde que generaste esta lista. Actualízala para que incluya los cambios. Lo que añadiste tú se queda, y lo comprado sigue marcado si con eso te llega; si ahora necesitas más, volverá a salir sin marcar. Lo que ya no haga falta desaparecerá."
 
 ## Summary
 
@@ -518,7 +522,7 @@ Actual: the banner says "conservamos lo que ya tienes marcado como comprado y lo
 | BUG-18 | Three recipe categories shown without their accent | Minor | P3 | UI, DB | none | FRESCO-1329 (closed 2026-11-30) | Owner's screenshot on staging, read-only count | No |
 | BUG-19 | Four descriptions with an extra word | Minor | P3 | DB, catalogue | none | FRESCO-1330 (closed 2026-11-30) | Read-only query on the staging database; no screen observed | No |
 | BUG-20 | Catalogue ingredients listed under "Otros" | Minor | P2 | Edge Function | TC-07 | FRESCO-1334 (closed 2026-11-30) | Product function run over the catalogue; one list retested on the shared database; retest not independent | No |
-| BUG-21 | Stale list banner promises to keep every bought mark | Minor | P3 | UI copy | none | FRESCO-1337 (open) | One browser run on staging, screenshots, product code read | No |
+| BUG-21 | Stale list banner promises to keep every bought mark | Minor | P3 | UI copy | none | FRESCO-1337 (closed 2026-12-01) | One browser run on staging, screenshots, product code read; retest of the new copy not independent | No |
 
 ## Observed in the retests, not filed
 
