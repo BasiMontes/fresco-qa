@@ -19,7 +19,7 @@ const MEALS = ['desayuno', 'comida', 'cena'] as const;
 const GENERATE_ENDPOINT = /\/functions\/v1\/generate-meal-plan/;
 const GENERATION_TIMEOUT = 60000;
 const LUNCH_AND_DINNER_SLOTS = 14;
-const BUDGET_EXCESS = /(\d+\.\d{2})€$/;
+const BUDGET_EXCESS = /(\d{1,3}(?:\.\d{3})*|\d+),(\d{2})€$/;
 
 export class CalendarPage extends UiBase {
   private readonly budgetWarnings = () => this.page.getByTestId('budget_warning_note').filter({ hasText: BUDGET_WARNING_PREFIX });
@@ -105,7 +105,8 @@ export class CalendarPage extends UiBase {
   async showUpcomingWeekBudgetWarning(budget: number): Promise<UpcomingBudgetWarning> {
     await expect(this.budgetWarnings(), `budget warning for a budget of ${budget}`).toHaveCount(1);
     const text = (await this.budgetWarnings().innerText()).trim();
-    const excess = Number(BUDGET_EXCESS.exec(text)?.[1]);
+    const amount = BUDGET_EXCESS.exec(text);
+    const excess = Number(`${amount?.[1].replaceAll('.', '')}.${amount?.[2]}`);
     expect(excess, `excess stated in "${text}"`).toBeGreaterThan(0);
     expect(text).toBe(budgetWarningText(excess));
 
