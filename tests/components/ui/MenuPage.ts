@@ -13,7 +13,7 @@ export interface MenuBudgetWarning {
 const SPEND_AMOUNT = /(\d{1,3}(?:\.\d{3})*|\d+),(\d{2})\s*€/;
 
 export class MenuPage extends UiBase {
-  private readonly budgetWarnings = () => this.page.getByTestId('menu_advertencias_banner').getByRole('listitem').filter({ hasText: BUDGET_WARNING_PREFIX });
+  private readonly budgetWarnings = () => this.page.getByTestId('budget_warning_note').filter({ hasText: BUDGET_WARNING_PREFIX });
 
   private readonly spendTile = () => this.page.getByTestId('savings_estimate_cards');
 

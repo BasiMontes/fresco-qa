@@ -22,7 +22,7 @@ const LUNCH_AND_DINNER_SLOTS = 14;
 const BUDGET_EXCESS = /(\d+\.\d{2})€$/;
 
 export class CalendarPage extends UiBase {
-  private readonly budgetWarnings = () => this.page.getByTestId('calendar_advertencias_banner').getByRole('listitem').filter({ hasText: BUDGET_WARNING_PREFIX });
+  private readonly budgetWarnings = () => this.page.getByTestId('budget_warning_note').filter({ hasText: BUDGET_WARNING_PREFIX });
 
   private readonly slot = (dia: string, tipo: string) => this.page.getByTestId(`calendar_slot_${dia}_${tipo}`);
 
