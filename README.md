@@ -12,6 +12,20 @@ Black-box QA of the Fresco weekly menu planner for the "allergy-safe menu" story
 
 > As a person with food restrictions, I want my weekly menu to exclude the allergens I declare and respect my diet, so that I can cook it without checking every recipe.
 
+## Personas and what each one covers
+
+The project tests one story, the allergy-safe weekly menu, through three personas. They are the three case studies: each one stresses a different part of the same feature. The full profiles and the reasons for them are in `docs/feature-test-plan.md` section 5.
+
+| Persona | Profile | Test cases run as that persona | What it proves |
+|---|---|---|---|
+| A. Couple with an allergy | 2 adults, allergen `huevo` | `UI-TC-01` | A declared allergen never reaches the menu generated from the calendar |
+| B. Young vegan, lactose-free, saving money | 1 person, `vegano` and `sin lactosa` | `UI-TC-03` | Stacked diets give a menu with only matching recipes |
+| C. Family of 4 reducing waste | 2 adults, 2 children, no allergen | `UI-TC-07-1` (baseline household) | The shopping list scales with the household |
+
+The other cases do not use a persona account. The API cases (`TC-02`, `TC-04`, `TC-10`, `TC-15`) call the product directly, the budget cases (`UI-TC-17-*`) use a dedicated `presupuesto` account, and the diet and deletion cases (`UI-TC-16-*`, `UI-TC-12-*`) create new accounts on every run. The case list, with status per case, is in `docs/test-cases.md`.
+
+The persona accounts are created by the project owner and their credentials live in `.env`, never in a document.
+
 ## Technologies used
 
 | Technology | Evidence |
@@ -91,6 +105,25 @@ The product owner decided on the candidates on 2026-11-23. A retest on 2026-11-2
 | BUG-19 | Four descriptions with an extra word | Minor | Fixed, retest passed | FRESCO-1330 |
 | BUG-20 | Catalogue ingredients listed under "Otros" instead of their aisle | Minor | Fixed, retest passed | FRESCO-1334 |
 | BUG-21 | The stale list banner promises to keep everything marked as bought | Minor | Fixed, retest passed | FRESCO-1337 |
+
+## How the agents' work was reviewed
+
+This project was written with AI agents. The template's agent layer (instructions, skills, hooks) is used as shipped. The project adds only these things:
+
+- **Project log rule.** `.agents/instructions/agent-project.md` adds one rule: append an entry to `docs/bitacora.md` when a deliverable closes, a decision changes the course or a bug is confirmed. `bun run docs:check` runs in `.husky/pre-commit`.
+- **Fresh KATA manifest.** The template's `.husky/framework-gates.sh` refuses a commit that changes `tests/components/` without a regenerated `kata-manifest.json`.
+- **Nightly alert.** The `nightly-alert` job in `.github/workflows/tests.yml` (QAFRESCO-40) opens an issue labelled `nightly-failure` when a scheduled run fails, and closes it when a run passes. It exists because the scheduled run was red from 2026-12-01 to 2026-12-08 and nobody noticed; the cause is recorded in `docs/bitacora.md` (2026-12-09).
+- **Small fixes in three skill references.** Unresolved `{{jira.*}}` placeholders replaced with plain values. No new rules.
+
+The project adds no hooks of its own.
+
+What the review consisted of:
+
+- **Owner decisions.** The owner decided which candidate findings became bugs (2026-11-23) and approved the migration of the BUG-16 fix before it was applied.
+- **Evidence per bug.** `docs/bugs-found.md` states for each bug how it was observed and how it was retested.
+- **Independence is marked, not claimed.** Where the same session wrote a fix and retested it, the text says "not independent": BUG-16 (FRESCO-1331), BUG-19 (FRESCO-1330), BUG-20 (FRESCO-1334), BUG-21 (FRESCO-1337) and the household editing change (FRESCO-1333).
+- **One clean-context retest.** On 2026-12-09 a new AI session with no memory of the fixes retested BUG-16, BUG-19 and BUG-20 against the text of each defect. BUG-20 could not be settled with queries alone and was checked afterwards by the session that repaired the nightly run, so that part is not independent either. The limits are written next to the result in `docs/bugs-found.md`.
+- **Still not independently retested:** BUG-21 and FRESCO-1333. The author is also the product owner, so no person outside the session reviewed these.
 
 ## Learnings
 
