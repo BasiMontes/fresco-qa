@@ -123,7 +123,8 @@ What the review consisted of:
 - **Evidence per bug.** `docs/bugs-found.md` states for each bug how it was observed and how it was retested.
 - **Independence is marked, not claimed.** Where the same session wrote a fix and retested it, the text says "not independent": BUG-16 (FRESCO-1331), BUG-19 (FRESCO-1330), BUG-20 (FRESCO-1334), BUG-21 (FRESCO-1337) and the household editing change (FRESCO-1333).
 - **One clean-context retest.** On 2026-12-09 a new AI session with no memory of the fixes retested BUG-16, BUG-19 and BUG-20 against the text of each defect. BUG-20 could not be settled with queries alone and was checked afterwards by the session that repaired the nightly run, so that part is not independent either. The limits are written next to the result in `docs/bugs-found.md`.
-- **Still not independently retested:** BUG-21 and FRESCO-1333. The author is also the product owner, so no person outside the session reviewed these.
+- **Second clean-context retest, 2026-12-14.** A new AI session with no memory of the fixes retested FRESCO-1333 (passed) and BUG-21 (the banner matches two of its four promises; the other two could not be tested from the UI) in a browser on a local stack. Details and limits are in `docs/bugs-found.md`.
+- **Still not reviewed by a person:** every retest above was made by an AI session, and the author is also the product owner, so no person outside the sessions reviewed these.
 
 ## Learnings
 
