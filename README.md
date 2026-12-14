@@ -57,7 +57,7 @@ Prerequisites: the product running locally (local Supabase stack and its web app
 
 | Metric | Value | Source |
 |---|---|---|
-| UI tests | 8 files, 17 ATCs (`UI-TC-01`, `03`, `05`, `07-1`, `09`, `11`, `12-1`, `12-2`, `12-3`, `14`, `16-1`, `16-2`, `16-3`, `16-4`, `17-1`, `17-2`, `17-3`) | `docs/automation-eval.md` section 1, `kata-manifest.json` |
+| UI tests | 8 files, 18 ATCs (`UI-TC-01`, `03`, `05`, `07-1`, `09`, `11`, `12-1`, `12-2`, `12-3`, `14`, `16-1`, `16-2`, `16-3`, `16-4`, `17-1`, `17-2`, `17-3`, `17-4`) | `docs/automation-eval.md` section 1, `kata-manifest.json` |
 | API tests | 12 files, 33 ATCs (`TC-*`, `CHK-*`), with schema validation (zod) | `docs/automation-eval.md` section 1, `kata-manifest.json` |
 | Tests reported by the last green CI run | 74 total, 74 passed, 0 skipped | [run 46163001864](https://github.com/BasiMontes/fresco-qa/actions/runs/46163001864), 2026-11-28 |
 | Test cases automated | 15 of 18 (the 3 others are manual by design) | `docs/automation-eval.md` section 2.1 |

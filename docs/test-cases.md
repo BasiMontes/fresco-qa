@@ -176,10 +176,10 @@ Legend. Priority: P1 must run before release, P2 should run, P3 nice to have. Au
 - Retest of BUG-14 on 2026-11-27, local run at `fresco-app` `08dda5d6`: a diet switched on and off in one edit left none of its allergens, in the preferences and in the onboarding; a saved allergen stayed, unlocked. A `sulfitos` chosen by hand survived. TC-16 itself was not executed again.
 
 ### TC-17 A menu over the weekly budget shows a warning
-- Automated check: `UI-TC-17-1`, `UI-TC-17-2`, `UI-TC-17-3` (UI). Status: Automated. Defects: BUG-02 (QAFRESCO-2, closed); BUG-13 (QAFRESCO-36, closed).
+- Automated check: `UI-TC-17-1`, `UI-TC-17-2`, `UI-TC-17-3`, `UI-TC-17-4` (UI). Status: Automated. Defects: BUG-02 (QAFRESCO-2, closed); BUG-13 (QAFRESCO-36, closed).
 - Covers: AC-11. Persona B in the manual runs; the ATCs use `presupuesto` (two adults, no diet). Priority P2. Automation: UI and database.
 - Steps: set a weekly budget lower than the estimated cost of a menu, generate it, read the menu screens and the stored warnings.
-- Expected: a warning that the menu exceeds the budget, as the onboarding promises.
+- Expected: a warning that the menu exceeds the budget, as the onboarding promises. `UI-TC-17-4`: the warning can be closed, an info icon then shows the same amount, and the warning stays closed for that week after a reload (the product stores the closed week in a cookie, FRESCO-1340).
 - Observed in a local run: budget 35 EUR, estimated cost 94.95 EUR, no warning displayed and no warning stored. The two cost figures may come from different calculations.
 - Retest 2026-11-26, local run at `fresco-app` `04ee5c6d`: for the current week the warning matched the estimated cost minus the budget (127.82 minus 35 gave 92.82 EUR), appeared with a budget 0.01 EUR below the cost and not with one equal to or above it. The next week's menu showed no warning (BUG-13).
 - Retest 2026-11-27, local run at `fresco-app` `08dda5d6`, 10 adults and a budget of 35 EUR: the next week's calendar warned on first load (449.84 EUR over). There was no warning with 600 EUR or with 484.84 EUR (the cost), and 0.01 EUR was reported with 484.83. The current week cost 248.90 EUR and warned 213.90 over. A past week kept its stored warning.

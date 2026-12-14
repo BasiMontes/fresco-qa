@@ -46,7 +46,7 @@ Out of scope: payments and Pro plan, learning from cooked or discarded recipes, 
 | AC-8 | Given a user, then allergies are stored only with consent and the user can export or delete them, and deleting the account removes them | FAQ "datos de salud"; consent and erasure tables; the onboarding blocks continuing until an explicit health-data consent is ticked |
 | AC-9 | Given free text in the diet, dislike or cuisine fields, then the user is told it is not used for filtering. Verified for the diet field, where the onboarding says so. The onboarding offers no free-text field for allergens | Observed in the onboarding; the filter ignores the free-text fields |
 | AC-10 | Given a user on the Free plan, then diet and allergy filters are available without upgrading | Pricing section |
-| AC-11 | Given a weekly budget in the profile, when the estimated cost of the menu exceeds it, then the user is warned. The onboarding promises this | Onboarding text; the menu generator has a rule for it |
+| AC-11 | Given a weekly budget in the profile, when the estimated cost of the menu exceeds it, then the user is warned. The onboarding promises this. The warning can be closed (FRESCO-1340): closing it leaves an info icon with the same message, remembered per week on the device | Onboarding text; the menu generator has a rule for it; the closable note is in the product, not in the onboarding text |
 
 ## 5. Personas and test data
 

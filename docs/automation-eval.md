@@ -9,8 +9,8 @@ Evaluation of the test automation built for the Fresco menu feature: what was au
 | Framework | KATA on Playwright and TypeScript, run with Bun (`package.json`) |
 | Target | Local copy of the product (local Supabase, edge functions, web app). Staging is excluded because its login and auth API require a captcha (`docs/bitacora.md`) |
 | API suite | 12 files in `tests/integration/menu-safety/`, 33 new ATC ids (`kata-manifest.json`) |
-| UI suite | 8 files in `tests/e2e/menu-safety/`, 17 new ATC ids (`kata-manifest.json`) |
-| ATCs in the manifest | 58 in total: 33 API (`TC-*`, `CHK-*`), 17 UI (`UI-TC-*`), 8 from the boilerplate samples (`PROJ-*`) (`kata-manifest.json`, `summary.totalATCs` = 58) |
+| UI suite | 8 files in `tests/e2e/menu-safety/`, 18 new ATC ids (`kata-manifest.json`) |
+| ATCs in the manifest | 59 in total: 33 API (`TC-*`, `CHK-*`), 18 UI (`UI-TC-*`), 8 from the boilerplate samples (`PROJ-*`) (`kata-manifest.json`, `summary.totalATCs` = 59) |
 | Pipeline | `.github/workflows/tests.yml`, passing on a GitHub runner on a fresh database (see section 5) |
 | Jira | Not used for tests. Owner decision, see section 7 |
 
@@ -40,7 +40,7 @@ The "28 ATCs" figure in `docs/bitacora.md` and in the API progress log was the m
 | TC-14 | Free user can use filters | AC-10 | none | `UI-TC-14` | Automated. No paywall element is known, so the test asserts the save persists after reload and that the checkout dialog never opens (`ui-menu-safety/automation-plan.md` risk R6) |
 | TC-15 | Cannot request another user's recipes | Security | `TC-15` | none | Automated |
 | TC-16 | Vegan diet adds no silent allergens | AC-1, AC-8 | none | `UI-TC-16-1`, `UI-TC-16-2`, `UI-TC-16-3`, `UI-TC-16-4` | Automated: what a diet adds, what it takes back in the same edit (onboarding and preferences), and that a hand-chosen or saved allergen stays. Each test signs up its own account |
-| TC-17 | Over-budget warning | AC-11 | none | `UI-TC-17-1`, `UI-TC-17-2`, `UI-TC-17-3` | Automated for the current and next week, with the budget at 1 EUR, at the cost and one cent under it. The next week shows no cost, so its amount is not verified on its own: the threshold is derived from the first warning and checked for consistency (`budget-warning/spec.md`) |
+| TC-17 | Over-budget warning | AC-11 | none | `UI-TC-17-1`, `UI-TC-17-2`, `UI-TC-17-3`, `UI-TC-17-4` | Automated for the current and next week, with the budget at 1 EUR, at the cost and one cent under it. `UI-TC-17-4` closes the warning on the menu screen, reads the same amount in the info icon and checks that it stays closed after a reload. The next week shows no cost, so its amount is not verified on its own: the threshold is derived from the first warning and checked for consistency (`budget-warning/spec.md`) |
 | TC-18 | Photo contradicts allergen data | AC-1 | none | none | Manual, exploratory |
 
 Totals from the table: 15 of 18 TCs have an automated ATC (TC-01, 02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 14, 15, 16, 17). 3 of 18 are not automated, all manual by design (TC-06, 13, 18).
@@ -92,7 +92,7 @@ The product allows 5 menu generations per user per UTC hour (`docs/session-repor
 
 - `ApiBase` throws `RateLimitError` on 429 before any assertion. The UI intercepts the real `generate-meal-plan` response for the same reason, because the screen shows one generic message.
 - Tests wrap generation calls in `runUnlessRateLimited`: skip locally with a reason (reported as not run), fail when `CI` is set (`tests/utils/quota.ts`, `automation-plan.md` section 4).
-- Menu requests per CI run and persona: `vegano` 5 of 5 (`TC-03`, `CHK-A2`, `UI-TC-03`, `UI-TC-05`, `CHK-E8`); `familia` 5 of 5 (`CHK-A2`, `UI-TC-11`, `UI-TC-09` and the two `CHK-D2` rows); `alergia` runs `TC-01`, `TC-02`, `CHK-D3` and `UI-TC-01`. A sixth request for `familia` received 429 in CI (run 45157377686), which suggests that a rejected request also counts; that is not isolated (API-03). At most one run of both suites per hour, and no new test may add a menu request for `vegano` or `familia`. `presupuesto` uses 3 of 5 (`UI-TC-07-1`, `UI-TC-17-1`, `UI-TC-17-2`).
+- Menu requests per CI run and persona: `vegano` 5 of 5 (`TC-03`, `CHK-A2`, `UI-TC-03`, `UI-TC-05`, `CHK-E8`); `familia` 5 of 5 (`CHK-A2`, `UI-TC-11`, `UI-TC-09` and the two `CHK-D2` rows); `alergia` runs `TC-01`, `TC-02`, `CHK-D3` and `UI-TC-01`. A sixth request for `familia` received 429 in CI (run 45157377686), which suggests that a rejected request also counts; that is not isolated (API-03). At most one run of both suites per hour, and no new test may add a menu request for `vegano` or `familia`. `presupuesto` uses 4 of 5 (`UI-TC-07-1`, `UI-TC-17-1`, `UI-TC-17-2`, `UI-TC-17-4`).
 
 ### 3.4 Data strategy and cleanup
 

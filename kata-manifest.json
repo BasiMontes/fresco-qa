@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-09T08:41:20.446Z",
+  "generatedAt": "2026-12-14T12:03:43.720Z",
   "components": {
     "api": [
       {
@@ -318,7 +318,12 @@
           {
             "id": "UI-TC-17-1",
             "method": "showCurrentWeekBudgetWarning",
-            "line": 36
+            "line": 38
+          },
+          {
+            "id": "UI-TC-17-4",
+            "method": "closeBudgetWarningAndKeepItClosedForTheWeek",
+            "line": 52
           }
         ]
       },
@@ -428,7 +433,7 @@
   ],
   "summary": {
     "totalComponents": 17,
-    "totalATCs": 58,
+    "totalATCs": 59,
     "apiComponents": 8,
     "uiComponents": 9,
     "stepsModules": 1

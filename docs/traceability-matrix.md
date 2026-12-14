@@ -18,7 +18,7 @@ Legend. Coverage: Automated means at least one ATC runs the criterion in CI; Man
 | AC-8 | Consent, export and deletion of health data | TC-12, TC-16 | none | `UI-TC-12-1`, `UI-TC-12-2`, `UI-TC-12-3`, `UI-TC-16-1`, `UI-TC-16-2`, `UI-TC-16-3`, `UI-TC-16-4` | BUG-01 (TC-16, fixed), BUG-14 (TC-16, closed) | Partly automated: consent gate, stored allergens and deletion. Export is not covered |
 | AC-9 | Free text flagged as not used for filtering | TC-13 | none | none | none | Gap: manual only |
 | AC-10 | Diet and allergy filters available on the Free plan | TC-14 | none | `UI-TC-14` | none | Automated |
-| AC-11 | Over-budget menu shows a warning | TC-17 | none | `UI-TC-17-1`, `UI-TC-17-2`, `UI-TC-17-3` | BUG-02 (TC-17, fixed), BUG-13 (TC-17, fixed) | Automated for the current and next week; a past week is not covered |
+| AC-11 | Over-budget menu shows a warning | TC-17 | none | `UI-TC-17-1`, `UI-TC-17-2`, `UI-TC-17-3`, `UI-TC-17-4` | BUG-02 (TC-17, fixed), BUG-13 (TC-17, fixed) | Automated for the current and next week; a past week is not covered |
 | Security | A user cannot read another user's data | TC-15 | `TC-15`, `CHK-A1`, `CHK-A2`, `CHK-A5`, `CHK-U1-1`, `CHK-U1-2`, `CHK-U1-3`, `CHK-C1-1`, `CHK-C1-2` | none | none | Automated |
 
 ## 2. Test case to criterion to automated check
@@ -41,7 +41,7 @@ Legend. Coverage: Automated means at least one ATC runs the criterion in CI; Man
 | TC-14 | AC-10 | P2 | none | `UI-TC-14` | Automated |
 | TC-15 | Security | P1 | `TC-15` | none | Automated |
 | TC-16 | AC-1, AC-8 | P2 | none | `UI-TC-16-1`, `UI-TC-16-2`, `UI-TC-16-3`, `UI-TC-16-4` | Automated |
-| TC-17 | AC-11 | P2 | none | `UI-TC-17-1`, `UI-TC-17-2`, `UI-TC-17-3` | Automated |
+| TC-17 | AC-11 | P2 | none | `UI-TC-17-1`, `UI-TC-17-2`, `UI-TC-17-3`, `UI-TC-17-4` | Automated |
 | TC-18 | AC-1 | P3 | none | none | Manual by design |
 
 ## 3. Checks without a test case

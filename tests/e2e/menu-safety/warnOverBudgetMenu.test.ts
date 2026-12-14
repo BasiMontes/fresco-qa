@@ -108,4 +108,21 @@ test.describe('TC-17: A menu over the weekly budget shows a warning', () => {
 
     await test.info().attach('calendar', { body: await fixture.page.screenshot({ fullPage: true }), contentType: 'image/png' });
   });
+
+  test('UI-TC-17-4: should close the budget warning, keep its amount in the info icon and stay closed after a reload', async ({ test: fixture }) => {
+    const { ui } = fixture;
+    const api = fixture.api.asRole(ROLE);
+    const drawn = DataFactory.currentIsoWeekInMadrid();
+    week = drawn;
+
+    await generateOverBudgetMenu(api, drawn);
+    await ui.login.goto();
+    await ui.login.loginSuccessfully(config.auth.roleCredentials(ROLE));
+
+    await ui.menu.goto();
+    const { warning } = await ui.menu.showCurrentWeekBudgetWarning(LOW_BUDGET);
+    await ui.menu.closeBudgetWarningAndKeepItClosedForTheWeek(warning);
+
+    await test.info().attach('menu', { body: await fixture.page.screenshot({ fullPage: true }), contentType: 'image/png' });
+  });
 });

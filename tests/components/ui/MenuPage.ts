@@ -15,6 +15,8 @@ const SPEND_AMOUNT = /(\d{1,3}(?:\.\d{3})*|\d+),(\d{2})\s*€/;
 export class MenuPage extends UiBase {
   private readonly budgetWarnings = () => this.page.getByTestId('budget_warning_note').filter({ hasText: BUDGET_WARNING_PREFIX });
 
+  private readonly budgetInfo = () => this.page.getByTestId('budget_warning_info');
+
   private readonly spendTile = () => this.page.getByTestId('savings_estimate_cards');
 
   constructor(options: TestContextOptions) {
@@ -45,5 +47,22 @@ export class MenuPage extends UiBase {
     await expect(this.budgetWarnings(), `budget warning for a cost of ${cost} and a budget of ${budget}`).toHaveText([warning]);
 
     return { cost, warning };
+  }
+
+  @atc('UI-TC-17-4')
+  async closeBudgetWarningAndKeepItClosedForTheWeek(warning: string): Promise<void> {
+    await expect(this.budgetWarnings(), 'budget warning before closing it').toHaveText([warning]);
+
+    await this.page.getByTestId('budget_warning_close').click();
+    await expect(this.budgetInfo(), 'info icon after closing the budget warning').toBeVisible();
+    await expect(this.page.getByTestId('budget_warning_note'), 'budget warning after closing it').toHaveCount(0);
+
+    await this.budgetInfo().hover();
+    await expect(this.page.getByTestId('budget_warning_tooltip'), 'message shown by the info icon').toHaveText(warning);
+
+    await this.page.reload();
+    await expect(this.spendTile(), 'weekly spend tile after reloading').toBeVisible();
+    await expect(this.budgetInfo(), 'info icon after reloading').toBeVisible();
+    await expect(this.page.getByTestId('budget_warning_note'), 'budget warning after reloading').toHaveCount(0);
   }
 }
