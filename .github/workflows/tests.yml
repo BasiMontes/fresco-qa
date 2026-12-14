@@ -267,3 +267,57 @@ jobs:
           message='The GitHub Pages deploy failed, so the public results page still shows an earlier run.'
           echo "::warning title=Results page not published::$message"
           echo "**Results page not published.** $message" >> "$GITHUB_STEP_SUMMARY"
+
+  nightly-alert:
+    name: Report the nightly result as an issue
+    needs: tests
+    # Only scheduled and manual runs raise or close the alert: a red pull request or push is already
+    # visible on its own check. A cancelled or skipped run says nothing about the product.
+    if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && (needs.tests.result == 'failure' || needs.tests.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      ALERT_LABEL: nightly-failure
+
+    steps:
+      - name: Download the Playwright results
+        if: ${{ needs.tests.result == 'failure' }}
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: test-reports
+          path: reports
+
+      - name: Open or update the issue when the run is red
+        if: ${{ needs.tests.result == 'failure' }}
+        run: |
+          gh label create "$ALERT_LABEL" --color b60205 --description "A scheduled or manual Tests run failed" 2>/dev/null || true
+          failed='No Playwright results file: the run stopped before the tests reported (stack, install or checkout step).'
+          results=$(find reports -name results.json -print -quit 2>/dev/null || true)
+          if [ -n "$results" ]; then
+            failed=$(jq -r '[.. | objects | select(has("specs")) | .specs[] | select(.ok == false) | .title] | unique | map("- " + .) | join("\n")' "$results")
+            [ -n "$failed" ] || failed='The run failed but no failing test is listed in the results file.'
+          fi
+          number=$(gh issue list --label "$ALERT_LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            body=$(printf 'The %s Tests run failed on [run %s](%s).\n\nFailing tests:\n\n%s\n\nThe product is checked out from its main branch with no pinned ref on purpose, so a product change can be the cause: compare the failing locators with the latest product commits before changing the tests. This issue closes itself when a scheduled or manual run passes.' \
+              "$GITHUB_EVENT_NAME" "$GITHUB_RUN_ID" "$RUN_URL" "$failed")
+            gh issue create --title "Nightly Tests run is red" --label "$ALERT_LABEL" --body "$body"
+            exit 0
+          fi
+          gh issue comment "$number" --body "$(printf 'Still red on [run %s](%s).\n\nFailing tests:\n\n%s' "$GITHUB_RUN_ID" "$RUN_URL" "$failed")"
+
+      - name: Close the issue once the run is green
+        if: ${{ needs.tests.result == 'success' }}
+        run: |
+          for number in $(gh issue list --label "$ALERT_LABEL" --state open --json number --jq '.[].number'); do
+            gh issue close "$number" --comment "Green on [run $GITHUB_RUN_ID]($RUN_URL): the Tests run passes again."
+          done
